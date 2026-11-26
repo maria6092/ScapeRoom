@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final</title>
+<!-- USO: Instrucciones finales > añadir bloque de texto > Fuente HTML. Solo CSS. -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@700&display=swap');
+.final{max-width:640px;margin:0 auto;padding:clamp(16px,4vw,34px);border-radius:8px;
+  background:radial-gradient(ellipse at 50% 0,#5b3550,#2a1f2b 65%);font-family:'Special Elite','Courier New',monospace;color:#2b2733}
+.cartel{position:relative;padding:clamp(22px,5vw,40px) 20px 28px;text-align:center;color:#fff;
+  background:radial-gradient(circle at 50% 30%,#ff8fba,#e0457b 55%,#a02454);
+  box-shadow:0 18px 30px -12px #000c,inset 0 0 0 6px #ffffff33;
+  transform:rotate(-1deg);animation:cae .9s cubic-bezier(.2,.9,.3,1.2) .2s both}
+@keyframes cae{from{opacity:0;transform:translateY(-60px) rotate(5deg)}to{opacity:1;transform:rotate(-1deg)}}
+.estrella{width:84px;height:84px;margin:0 auto 10px;background:#ffe45c;
+  clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  filter:drop-shadow(0 4px 0 #b88a00)}
+.peq{font-size:.8rem;letter-spacing:.1em;opacity:.9}
+.tit{margin:.3em 0;font-size:clamp(2rem,9vw,3.4rem);line-height:1;letter-spacing:.03em;text-shadow:0 3px 0 #7a1d44}
+.verde{display:inline-block;margin-top:10px;padding:4px 12px;background:#2e9e5b;font-size:.82rem;transform:rotate(-2deg)}
+.sello{position:absolute;right:6%;bottom:16%;padding:.1em .5em;border:4px solid #fff;font-size:clamp(1rem,4.5vw,1.6rem);
+  letter-spacing:.1em;opacity:0;transform:rotate(-12deg) scale(2.6);animation:corten .3s cubic-bezier(.5,0,.8,.3) 2.2s forwards}
+@keyframes corten{60%{opacity:.9;transform:rotate(-12deg) scale(.93)}to{opacity:.88;transform:rotate(-12deg)}}
+.nota{margin:22px 6px 0 auto;max-width:78%;padding:12px 14px;background:#ffd1e3;color:#7a1d44;
+  font-family:'Caveat','Segoe Print',cursive;font-size:1.4rem;line-height:1.1;box-shadow:0 6px 10px -4px #0008;
+  transform:rotate(2deg);opacity:0;animation:ap .8s ease 3.4s forwards}
+@keyframes ap{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cartel,.sello,.nota{animation:none;opacity:1}.sello{transform:rotate(-12deg)}.cartel{transform:rotate(-1deg)}}
+</style>
+</head>
+<body style="margin:0;padding:16px;background:#120d13">
+<section class="final">
+  <div class="cartel">
+    <div class="estrella"></div>
+    <div class="peq">PAQUITA SALAS MANAGEMENT PRESENTA</div>
+    <div class="tit">KIRBY</div>
+    <div class="peq">LA PELÍCULA</div>
+    <div class="verde">Sale en verde, pero se rueda</div>
+    <div class="sello">¡CORTEN!</div>
+  </div>
+  <div class="nota">¡Estaba en el bolso, chicas! Dosier recuperado. Os quiero. – Paquita</div>
+</section>
+</body>
+</html>

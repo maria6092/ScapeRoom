@@ -1,27 +1,72 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Casting</title><style>
-:root{--bg:#ffe4ef;--ink:#5a1a38;--pink:#e0457b;--ok:#c8f7c5;--ko:#f7c5c5}
-*{box-sizing:border-box}body{font-family:"Trebuchet MS",Verdana,sans-serif;background:var(--bg);color:var(--ink);text-align:center;margin:0;padding:14px;transition:background .3s}
-h3{margin:0 0 6px}.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
-button{background:var(--pink);color:#fff;border:0;border-radius:20px;padding:10px 18px;font:inherit;cursor:pointer}
-button:focus-visible,.c:focus-visible,.p:focus-visible{outline:3px solid var(--ink)}
-.sel{outline:4px solid var(--ink)}#m{min-height:26px;font-weight:bold}
-.code{display:inline-block;background:#fff;color:#5a1a38;border:3px dashed var(--pink);border-radius:12px;padding:10px 16px;font-size:20px;letter-spacing:1px;margin-top:8px}
-@media(prefers-color-scheme:dark){:root{--bg:#3a1226;--ink:#ffd9e8;--ok:#1f5a2c;--ko:#6a2323}}
-</style></head><body>
-<h3>Casting de Kirby: la película</h3><div id="m">Escribe el nombre de cada personaje según su foto y su vestuario.</div><div class="row" id="r"></div><button id="b">Comprobar casting</button><div id="o"></div>
-<script>
-// CONFIGURA AQUÍ: img = URL de la foto (si está vacía se usa el emoji); ok = respuestas válidas en minúsculas y sin tildes
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Casting de Kirby: la película</title><style>@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@700&display=swap');
+:root{--tinta:#2b2733;--rosa:#e0457b;--ok:#2e8b57;--ko:#c0222f;--maq:'Special Elite','Courier New',monospace;--mano:'Caveat','Segoe Print','Comic Sans MS',cursive}
+*{box-sizing:border-box}html,body{margin:0}
+body{padding:14px;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#5b3550,#2a1f2b 70%);font-family:var(--maq);color:var(--tinta)}
+.hoja{position:relative;max-width:600px;margin:12px auto;padding:22px 18px 24px;text-align:center;transform:rotate(-.5deg);
+background:repeating-linear-gradient(0deg,#0000 0 27px,rgba(80,60,30,.07) 27px 28px),linear-gradient(160deg,#f7f2e4,#e9dfc7);box-shadow:0 16px 26px -12px #000d,0 1px 3px #0008}
+.hoja::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(225,205,150,.8);transform:rotate(-2deg);clip-path:polygon(0 8%,5% 0,10% 10%,15% 0,100% 8%,95% 100%,90% 90%,85% 100%,0 92%)}
+h1{margin:0 0 .5em;font-weight:400;font-size:clamp(1.05rem,4.5vw,1.4rem);padding-bottom:.4em;border-bottom:2px solid var(--tinta)}
+#m{min-height:2.6em;margin:.4em 0;font-family:var(--mano);font-size:1.45rem;line-height:1.05;font-weight:700;color:#1f3b7a}
+.fila{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0}
+.btn{font:inherit;cursor:pointer;padding:9px 18px;background:#ffd1e3;color:#7a1d44;border:2px solid #7a1d44;box-shadow:3px 3px 0 #7a1d44;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #7a1d44}
+button:focus-visible,input:focus-visible{outline:3px solid #1f3b7a;outline-offset:2px}
+.sel{outline:3px solid #1f3b7a;outline-offset:2px}
+.codigo{display:inline-block;margin-top:10px;padding:12px 18px;border:3px dashed var(--rosa);background:#fff9;font-size:clamp(1rem,4.5vw,1.4rem);letter-spacing:.05em;animation:cae .5s ease both}
+.sello{position:absolute;right:7%;top:12px;padding:.05em .5em;border:4px solid;font-size:1.3rem;letter-spacing:.1em;opacity:0;pointer-events:none;mix-blend-mode:multiply}
+.sello.ok{color:var(--ok);border-color:var(--ok)}.sello.ko{color:var(--ko);border-color:var(--ko)}
+.sello.on{animation:sella 1.4s ease both}
+@keyframes sella{0%{opacity:0;transform:rotate(-12deg) scale(2.4)}18%{opacity:.9;transform:rotate(-12deg) scale(.95)}25%{transform:rotate(-12deg) scale(1)}80%{opacity:.85}100%{opacity:0;transform:rotate(-12deg)}}
+@keyframes cae{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.hoja{transform:none}}
+
+.ficha{display:none;position:relative;text-align:left;padding:14px 14px 16px;background:#fbf8ef;border:1px solid #d8d0bc;box-shadow:0 5px 9px -4px #0009;transform:rotate(.6deg)}
+.ficha.on{display:block}
+.cab{font-size:.85rem;border-bottom:1px dashed var(--tinta);padding-bottom:6px;margin-bottom:12px}
+.cols{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.act{margin:0;width:140px;padding:6px 6px 8px;background:#fff;box-shadow:0 4px 8px -3px #0008;transform:rotate(-2deg)}
+.act img,.act .ph{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.ves{flex:1;min-width:210px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid figure{margin:0;padding:4px;background:#fff;box-shadow:0 3px 6px -3px #0008}
+.grid img,.grid .ph{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.ficha img{cursor:zoom-in}
+figcaption,.lab{display:block;font-family:var(--mano);font-size:1.25rem;text-align:center;margin-top:4px}
+.ph{display:grid;place-items:center;background:#e3dac3;border:2px dashed #b9ac8c;font-size:.7rem;text-align:center;color:#7a6d52;padding:4px}
+.q{display:block;margin-top:14px;font-size:.85rem}
+.nom{display:block;width:100%;margin-top:4px;padding:6px 2px;border:0;border-bottom:2px solid var(--tinta);background:transparent;font:inherit;font-size:1rem;color:var(--tinta)}
+.mk{position:absolute;right:12px;bottom:14px;font-size:1.4rem}
+.ficha.ok .nom{border-color:var(--ok)}.ficha.ok .mk{color:var(--ok)}.ficha.ko .nom{border-color:var(--ko)}.ficha.ko .mk{color:var(--ko)}
+.nav{display:flex;gap:12px;justify-content:center;align-items:center;margin:14px 0 4px}
+#zz{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#000d;cursor:zoom-out}
+#zz[hidden]{display:none}#zz img{max-width:94%;max-height:94%}
+</style></head><body><div class="hoja"><div class="sello" id="s"></div><h1>Casting de Kirby: la película</h1><div id="m"></div><div id="r"></div>
+<div class="nav"><button class="btn" id="pv" aria-label="Ficha anterior">‹</button><span id="n"></span><button class="btn" id="nx" aria-label="Ficha siguiente">›</button></div>
+<div class="fila"><button class="btn" id="b">Comprobar casting</button></div><div id="o"></div></div>
+<div id="zz" hidden><img id="z" alt=""></div><script>const $=id=>document.getElementById(id);
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function sello(ok){const s=$("s");s.className="sello "+(ok?"ok":"ko");s.textContent=ok?"APROBADO":"REVISAR";void s.offsetWidth;s.classList.add("on")}
+function say(t){$("m").textContent=t}
+
+// CONFIGURA AQUÍ: una ficha por personaje.
+// actor = foto del actor. ropa = 4 imágenes de vestuario (rutas o URLs, p. ej. "img/kirby_v1.png").
+// ok = respuestas válidas en minúsculas y sin tildes. c = trozo del código final.
 const P=[
- {img:"",e:"🩷",v:"Cuerpo redondo y rosa, mejillas sonrosadas, pies rojos",ok:["kirby"],c:"KIRBY"},
- {img:"",e:"🟠",v:"Pequeño y naranja, con un solo ojo azul y sin brazos visibles",ok:["waddle","waddle dee"],c:"WADDLE"},
- {img:"",e:"🐧",v:"Pingüino con bata roja, gran martillo y corona",ok:["dedede","rey dedede","king dedede"],c:"DEDEDE"},
- {img:"",e:"🎭",v:"Caballero con máscara plateada y capa azul oscura",ok:["meta knight","metaknight"],c:"META"}];
-const $=id=>document.getElementById(id),norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
-P.forEach((p,i)=>{const d=document.createElement("div");d.style.cssText="width:150px;background:#fff;color:#5a1a38;border:3px solid var(--pink);border-radius:14px;padding:8px";
-d.innerHTML=(p.img?'<img src="'+p.img+'" alt="Foto del personaje '+(i+1)+'" style="width:100%;border-radius:8px">':'<div style="font-size:48px">'+p.e+'</div>')+
-'<div style="font-size:12px;margin:6px 0">'+p.v+'</div><input id="i'+i+'" aria-label="Nombre del personaje '+(i+1)+'" style="width:100%;padding:6px;border:2px solid var(--pink);border-radius:8px;font:inherit;color:#222">';$("r").appendChild(d)});
-$("b").onclick=()=>{let n=0;P.forEach((p,i)=>{const g=p.ok.includes(norm($("i"+i).value));if(g)n++;$("i"+i).style.background=g?"#c8f7c5":"#f7c5c5"});
- const all=n===P.length;document.body.style.background=all?"var(--ok)":"var(--ko)";
- $("m").textContent=all?"¡Casting completo!":n+" de "+P.length+" correctos. Mira bien el vestuario.";
- if(all){$("o").innerHTML='<div class="code">'+P.map(p=>p.c).join("-")+'</div>';$("b").hidden=true}};
+ {actor:"",ropa:["","","",""],ok:["kirby"],c:"KIRBY"},
+ {actor:"",ropa:["","","",""],ok:["waddle","waddle dee"],c:"WADDLE"},
+ {actor:"",ropa:["","","",""],ok:["dedede","rey dedede","king dedede"],c:"DEDEDE"},
+ {actor:"",ropa:["","","",""],ok:["meta knight","metaknight","meta"],c:"META"}];
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+const im=(src,l)=>src?'<img src="'+src+'" alt="'+l+'">':'<div class="ph">'+l+'</div>';
+P.forEach((p,i)=>{const d=document.createElement("div");d.className="ficha";d.id="f"+i;
+ d.innerHTML='<div class="cab">Ficha de casting nº '+(i+1)+'</div><div class="cols"><figure class="act">'+im(p.actor,"Foto del actor")+'<figcaption>El actor</figcaption></figure><div class="ves"><div class="grid">'+p.ropa.map((s,k)=>'<figure>'+im(s,"Vestuario "+(k+1))+'</figure>').join("")+'</div><span class="lab">Vestuario</span></div></div><label class="q">¿Qué personaje es?<input class="nom" id="i'+i+'" autocomplete="off"></label><span class="mk" id="k'+i+'"></span>';
+ $("r").appendChild(d)});
+let cur=0;
+function go(n){cur=(n+P.length)%P.length;document.querySelectorAll(".ficha").forEach((f,i)=>f.classList.toggle("on",i===cur));$("n").textContent=(cur+1)+" / "+P.length}
+$("pv").onclick=()=>go(cur-1);$("nx").onclick=()=>go(cur+1);
+document.addEventListener("click",e=>{const t=e.target;if(t.tagName==="IMG"&&t.closest(".ficha")){$("z").src=t.src;$("zz").hidden=false}else if(t.closest("#zz"))$("zz").hidden=true});
+$("b").onclick=()=>{let n=0,first=-1;P.forEach((p,i)=>{const g=p.ok.includes(norm($("i"+i).value));if(g)n++;else if(first<0)first=i;$("f"+i).classList.remove("ok","ko");$("f"+i).classList.add(g?"ok":"ko");$("k"+i).textContent=g?"✓":"✗"});
+ const all=n===P.length;sello(all);say(all?"¡Casting completo!":n+" de "+P.length+" correctos. Revisa la ficha "+(first+1)+".");
+ if(all){$("o").innerHTML='<div class="codigo">'+P.map(p=>p.c).join("-")+'</div>';$("b").hidden=true}else go(first)};
+say("Mira al actor y su vestuario. ¿Qué personaje es? Toca una foto para ampliarla.");go(0);
 </script></body></html>

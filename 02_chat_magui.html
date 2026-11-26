@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat Magüi y Paquita</title>
+<!-- USO: Instrucciones previas > añadir bloque de texto > Fuente HTML. Va DESPUÉS del fax. Solo CSS. -->
+<style>
+.mesa{max-width:420px;margin:0 auto;padding:18px;border-radius:10px;background:radial-gradient(ellipse at 50% 0,#5b3550,#2a1f2b 65%);font-family:'Helvetica Neue',Arial,sans-serif}
+.movil{border-radius:26px;background:#101014;padding:10px;box-shadow:0 18px 30px -10px #000c;animation:vibra .5s ease .3s 2}
+@keyframes vibra{25%{transform:translateX(-4px) rotate(-.6deg)}75%{transform:translateX(4px) rotate(.6deg)}}
+.pantalla{border-radius:18px;overflow:hidden;background:#efe6dd}
+.cab{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#7a2a52;color:#fff}
+.av{width:34px;height:34px;border-radius:50%;background:#ffd1e3;color:#7a1d44;display:grid;place-items:center;font-weight:700}
+.cab b{display:block;font-size:.95rem;font-weight:600}
+.cab small{font-size:.72rem;opacity:.8}
+.chat{display:flex;flex-direction:column;gap:7px;padding:14px 12px 18px;
+  background:repeating-linear-gradient(45deg,#0000 0 14px,rgba(120,80,60,.05) 14px 15px),#efe6dd}
+.m{max-width:80%;padding:7px 11px 5px;border-radius:12px;font-size:.88rem;line-height:1.35;color:#222;
+  box-shadow:0 1px 1px #0003;opacity:0;transform:translateY(8px) scale(.96);
+  animation:pop .35s ease var(--d) forwards}
+.m i{display:block;text-align:right;font-style:normal;font-size:.64rem;opacity:.5;margin-top:2px}
+.de{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.yo{align-self:flex-end;background:#ffc6de;border-top-right-radius:3px}
+.d1{--d:1.2s}.d2{--d:3.4s}.d3{--d:5.8s}.d4{--d:8.6s}.d5{--d:11.2s}.d6{--d:13.8s}.d7{--d:16.4s}
+@keyframes pop{to{opacity:1;transform:none}}
+.esc{align-self:flex-start;font-size:.75rem;color:#7a2a52;opacity:0;animation:pop .3s ease 2.4s forwards,fuera .2s ease 3.3s forwards}
+@keyframes fuera{to{opacity:0;height:0;margin:-4px 0}}
+@media (prefers-reduced-motion:reduce){.m,.esc{animation:none;opacity:1;transform:none}.esc{display:none}.movil{animation:none}}
+</style>
+</head>
+<body style="margin:0;padding:16px;background:#120d13">
+<section class="mesa"><div class="movil"><div class="pantalla">
+  <div class="cab"><div class="av">M</div><div><b>Magüi</b><small>en línea</small></div></div>
+  <div class="chat">
+    <div class="m de d1">Paquita, ¿dónde está el dosier de Kirby?<i>7:52</i></div>
+    <div class="esc">Paquita está escribiendo…</div>
+    <div class="m yo d2">En mi bolso. ¿Dónde va a estar?<i>7:53</i></div>
+    <div class="m de d3">Lo he mirado. Hay un abanico, un Tamagotchi y 14 tarjetas de actores que no te llaman.<i>7:53</i></div>
+    <div class="m yo d4">¡Magüi! Ahí van el moodboard, la paleta y los escenarios.<i>7:54</i></div>
+    <div class="m yo d5">Sin dosier no ruedo ni un anuncio de Cola Cao.<i>7:54</i></div>
+    <div class="m de d6">Gonzalo ya está en el set y Lola dice que hay un cajón con llave.<i>7:55</i></div>
+    <div class="m yo d7">Pues buscad, que tenéis una hora. Os quiero.<i>7:56</i></div>
+  </div>
+</div></div></section>
+</body>
+</html>

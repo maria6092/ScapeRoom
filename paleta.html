@@ -1,30 +1,61 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paleta de Kirby</title><style>
-:root{--bg:#ffe4ef;--ink:#5a1a38;--pink:#e0457b;--ok:#c8f7c5;--ko:#f7c5c5}
-*{box-sizing:border-box}body{font-family:"Trebuchet MS",Verdana,sans-serif;background:var(--bg);color:var(--ink);text-align:center;margin:0;padding:14px;transition:background .3s}
-h3{margin:0 0 6px}.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
-button{background:var(--pink);color:#fff;border:0;border-radius:20px;padding:10px 18px;font:inherit;cursor:pointer}
-button:focus-visible,.c:focus-visible,.p:focus-visible{outline:3px solid var(--ink)}
-.sel{outline:4px solid var(--ink)}#m{min-height:26px;font-weight:bold}
-.code{display:inline-block;background:#fff;color:#5a1a38;border:3px dashed var(--pink);border-radius:12px;padding:10px 16px;font-size:20px;letter-spacing:1px;margin-top:8px}
-@media(prefers-color-scheme:dark){:root{--bg:#3a1226;--ink:#ffd9e8;--ok:#1f5a2c;--ko:#6a2323}}
-</style></head><body>
-<h3>Paleta de Kirby</h3><div id="m"></div><div class="row" id="r"></div><button id="b" hidden>Comprobar orden</button><div id="o"></div>
-<script>
-// CONFIGURA AQUÍ: orden correcto y código final
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La paleta del dosier</title><style>@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@700&display=swap');
+:root{--tinta:#2b2733;--rosa:#e0457b;--ok:#2e8b57;--ko:#c0222f;--maq:'Special Elite','Courier New',monospace;--mano:'Caveat','Segoe Print','Comic Sans MS',cursive}
+*{box-sizing:border-box}html,body{margin:0}
+body{padding:14px;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#5b3550,#2a1f2b 70%);font-family:var(--maq);color:var(--tinta)}
+.hoja{position:relative;max-width:600px;margin:12px auto;padding:22px 18px 24px;text-align:center;transform:rotate(-.5deg);
+background:repeating-linear-gradient(0deg,#0000 0 27px,rgba(80,60,30,.07) 27px 28px),linear-gradient(160deg,#f7f2e4,#e9dfc7);box-shadow:0 16px 26px -12px #000d,0 1px 3px #0008}
+.hoja::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(225,205,150,.8);transform:rotate(-2deg);clip-path:polygon(0 8%,5% 0,10% 10%,15% 0,100% 8%,95% 100%,90% 90%,85% 100%,0 92%)}
+h1{margin:0 0 .5em;font-weight:400;font-size:clamp(1.05rem,4.5vw,1.4rem);padding-bottom:.4em;border-bottom:2px solid var(--tinta)}
+#m{min-height:2.6em;margin:.4em 0;font-family:var(--mano);font-size:1.45rem;line-height:1.05;font-weight:700;color:#1f3b7a}
+.fila{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0}
+.btn{font:inherit;cursor:pointer;padding:9px 18px;background:#ffd1e3;color:#7a1d44;border:2px solid #7a1d44;box-shadow:3px 3px 0 #7a1d44;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #7a1d44}
+button:focus-visible,input:focus-visible{outline:3px solid #1f3b7a;outline-offset:2px}
+.sel{outline:3px solid #1f3b7a;outline-offset:2px}
+.codigo{display:inline-block;margin-top:10px;padding:12px 18px;border:3px dashed var(--rosa);background:#fff9;font-size:clamp(1rem,4.5vw,1.4rem);letter-spacing:.05em;animation:cae .5s ease both}
+.sello{position:absolute;right:7%;top:12px;padding:.05em .5em;border:4px solid;font-size:1.3rem;letter-spacing:.1em;opacity:0;pointer-events:none;mix-blend-mode:multiply}
+.sello.ok{color:var(--ok);border-color:var(--ok)}.sello.ko{color:var(--ko);border-color:var(--ko)}
+.sello.on{animation:sella 1.4s ease both}
+@keyframes sella{0%{opacity:0;transform:rotate(-12deg) scale(2.4)}18%{opacity:.9;transform:rotate(-12deg) scale(.95)}25%{transform:rotate(-12deg) scale(1)}80%{opacity:.85}100%{opacity:0;transform:rotate(-12deg)}}
+@keyframes cae{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.hoja{transform:none}}
+
+.chip{width:70px;padding:6px 6px 24px;background:#fff;border:1px solid #d8d0bc;box-shadow:0 4px 8px -3px #0008;cursor:pointer;transform:rotate(var(--rot,0deg));transition:transform .15s}
+.chip i{display:block;height:62px}.chip:hover,.chip.sel{transform:translateY(-6px)}
+.mood{position:relative;margin:18px auto 6px;width:min(100%,460px);padding:8px 8px 6px;background:#fff;box-shadow:0 6px 12px -4px #0009;transform:rotate(1.2deg)}
+.mood::before{content:"";position:absolute;top:-9px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8d8d,#c0222f 70%);box-shadow:0 3px 4px #0007}
+.mood img,.mood .ph{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.mood img{cursor:zoom-in}
+.mood figcaption{font-family:var(--mano);font-size:1.25rem;margin-top:4px}
+.ph{display:grid;place-items:center;background:#e3dac3;border:2px dashed #b9ac8c;font-size:.8rem;color:#7a6d52;padding:4px}
+#zz{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#000d;cursor:zoom-out}
+#zz[hidden]{display:none}#zz img{max-width:94%;max-height:94%}
+</style></head><body><div class="hoja"><div class="sello" id="s"></div><h1>La paleta del dosier</h1><div id="m"></div>
+<figure class="mood" id="mood"></figure>
+<div class="fila" id="r"></div><div class="fila"><button class="btn" id="b" hidden>Comprobar orden</button></div><div id="o"></div></div>
+<div id="zz" hidden><img id="z" alt=""></div><script>const $=id=>document.getElementById(id);
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function sello(ok){const s=$("s");s.className="sello "+(ok?"ok":"ko");s.textContent=ok?"APROBADO":"REVISAR";void s.offsetWidth;s.classList.add("on")}
+function say(t){$("m").textContent=t}
+
+// CONFIGURA AQUÍ: imagen del moodboard, orden correcto, intrusos y código final
+const MOOD="";   // ruta o URL de tu moodboard, p. ej. "img/moodboard.jpg"
 const OK=[["Rosa","#ffb7d5"],["Rojo","#e8383d"],["Azul","#6ec6ff"],["Verde","#5cc96b"],["Amarillo","#ffd93b"]];
 const BAD=[["Morado","#8e44ad"],["Negro","#222222"]];
 const CODE="ROSA-ROJO-AZUL-VERDE-AMARILLO";
-let items=[...OK.map(x=>({n:x[0],c:x[1],bad:0})),...BAD.map(x=>({n:x[0],c:x[1],bad:1}))].sort(()=>Math.random()-.5);
-let phase=1,sel=-1;const $=id=>document.getElementById(id);
-function say(s){$("m").textContent=s}
-function draw(){const r=$("r");r.innerHTML="";items.forEach((it,i)=>{const d=document.createElement("button");d.className="c"+(i===sel?" sel":"");d.setAttribute("aria-label",it.n);
-d.style.cssText="width:68px;height:68px;border-radius:14px;border:3px solid #fff;padding:0;background:"+it.c;d.onclick=()=>tap(i);r.appendChild(d)})}
+$("mood").innerHTML=(MOOD?'<img src="'+MOOD+'" alt="Moodboard de la película">':'<div class="ph">Aquí va tu moodboard</div>')+'<figcaption>Moodboard de la película</figcaption>';
+document.addEventListener("click",e=>{const t=e.target;if(t.tagName==="IMG"&&t.closest("#mood")){$("z").src=t.src;$("zz").hidden=false}else if(t.closest("#zz"))$("zz").hidden=true});
+let items=shuf([...OK.map(x=>({n:x[0],c:x[1],bad:0})),...BAD.map(x=>({n:x[0],c:x[1],bad:1}))]),phase=1,sel=-1;
+function draw(){const r=$("r");r.innerHTML="";items.forEach((it,i)=>{const d=document.createElement("button");d.className="chip"+(i===sel?" sel":"");d.setAttribute("aria-label",it.n);d.style.setProperty("--rot",((i%3)-1)*2+"deg");d.innerHTML='<i style="background:'+it.c+'"></i>';d.onclick=()=>tap(i);r.appendChild(d)})}
 function tap(i){
- if(phase===1){ if(items[i].bad){items.splice(i,1);if(items.some(x=>x.bad))say("Intruso descartado. ¡Quedan más!");else{phase=2;say("Ahora ordénalos: toca dos colores para intercambiarlos.");$("b").hidden=false}}
- else say("Ese color sí es de Kirby. Busca el intruso.");}
- else{ if(sel<0)sel=i; else{[items[sel],items[i]]=[items[i],items[sel]];sel=-1} }
+ if(phase===1){
+  if(items[i].bad){items.splice(i,1);sel=-1;
+   if(items.some(x=>x.bad))say("Intruso descartado. Quedan más.");
+   else{phase=2;if(items.every((it,k)=>it.n===OK[k][0]))[items[0],items[1]]=[items[1],items[0]];say("Ahora ordénalos: toca dos colores para intercambiarlos.");$("b").hidden=false}}
+  else say("Ese color sí es de la paleta. Busca el intruso.");
+ }else{if(sel<0)sel=i;else{[items[sel],items[i]]=[items[i],items[sel]];sel=-1}}
  draw()}
-$("b").onclick=()=>{const good=items.every((it,i)=>it.n===OK[i][0]);document.body.style.background=good?"var(--ok)":"var(--ko)";
- if(good){say("¡Paleta recuperada!");$("o").innerHTML='<div class="code">'+CODE+'</div>';$("b").hidden=true}else say("Ese orden no es el del dosier.")};
-say("Toca los colores que NO pertenecen a la paleta de Kirby.");draw();
+$("b").onclick=()=>{const g=items.every((it,i)=>it.n===OK[i][0]);sello(g);
+ if(g){say("¡Paleta recuperada!");$("o").innerHTML='<div class="codigo">'+CODE+'</div>';$("b").hidden=true}else say("Ese orden no es el del dosier.")};
+say("Observa el moodboard y toca los colores que NO aparecen en él.");draw();
 </script></body></html>
