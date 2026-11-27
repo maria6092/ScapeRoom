@@ -1,72 +1,41 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Casting de Kirby: la película</title><style>@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@700&display=swap');
-:root{--tinta:#2b2733;--rosa:#e0457b;--ok:#2e8b57;--ko:#c0222f;--maq:'Special Elite','Courier New',monospace;--mano:'Caveat','Segoe Print','Comic Sans MS',cursive}
-*{box-sizing:border-box}html,body{margin:0}
-body{padding:14px;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#5b3550,#2a1f2b 70%);font-family:var(--maq);color:var(--tinta)}
-.hoja{position:relative;max-width:600px;margin:12px auto;padding:22px 18px 24px;text-align:center;transform:rotate(-.5deg);
-background:repeating-linear-gradient(0deg,#0000 0 27px,rgba(80,60,30,.07) 27px 28px),linear-gradient(160deg,#f7f2e4,#e9dfc7);box-shadow:0 16px 26px -12px #000d,0 1px 3px #0008}
-.hoja::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(225,205,150,.8);transform:rotate(-2deg);clip-path:polygon(0 8%,5% 0,10% 10%,15% 0,100% 8%,95% 100%,90% 90%,85% 100%,0 92%)}
-h1{margin:0 0 .5em;font-weight:400;font-size:clamp(1.05rem,4.5vw,1.4rem);padding-bottom:.4em;border-bottom:2px solid var(--tinta)}
-#m{min-height:2.6em;margin:.4em 0;font-family:var(--mano);font-size:1.45rem;line-height:1.05;font-weight:700;color:#1f3b7a}
-.fila{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0}
-.btn{font:inherit;cursor:pointer;padding:9px 18px;background:#ffd1e3;color:#7a1d44;border:2px solid #7a1d44;box-shadow:3px 3px 0 #7a1d44;transition:transform .1s,box-shadow .1s}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #7a1d44}
-button:focus-visible,input:focus-visible{outline:3px solid #1f3b7a;outline-offset:2px}
-.sel{outline:3px solid #1f3b7a;outline-offset:2px}
-.codigo{display:inline-block;margin-top:10px;padding:12px 18px;border:3px dashed var(--rosa);background:#fff9;font-size:clamp(1rem,4.5vw,1.4rem);letter-spacing:.05em;animation:cae .5s ease both}
-.sello{position:absolute;right:7%;top:12px;padding:.05em .5em;border:4px solid;font-size:1.3rem;letter-spacing:.1em;opacity:0;pointer-events:none;mix-blend-mode:multiply}
-.sello.ok{color:var(--ok);border-color:var(--ok)}.sello.ko{color:var(--ko);border-color:var(--ko)}
-.sello.on{animation:sella 1.4s ease both}
-@keyframes sella{0%{opacity:0;transform:rotate(-12deg) scale(2.4)}18%{opacity:.9;transform:rotate(-12deg) scale(.95)}25%{transform:rotate(-12deg) scale(1)}80%{opacity:.85}100%{opacity:0;transform:rotate(-12deg)}}
-@keyframes cae{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.hoja{transform:none}}
-
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Casting de Kirby: la película</title><style>
 .ficha{display:none;position:relative;text-align:left;padding:14px 14px 16px;background:#fbf8ef;border:1px solid #d8d0bc;box-shadow:0 5px 9px -4px #0009;transform:rotate(.6deg)}
 .ficha.on{display:block}
 .cab{font-size:.85rem;border-bottom:1px dashed var(--tinta);padding-bottom:6px;margin-bottom:12px}
 .cols{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .act{margin:0;width:140px;padding:6px 6px 8px;background:#fff;box-shadow:0 4px 8px -3px #0008;transform:rotate(-2deg)}
 .act img,.act .ph{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
-.ves{flex:1;min-width:210px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ves{flex:1;min-width:210px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .grid figure{margin:0;padding:4px;background:#fff;box-shadow:0 3px 6px -3px #0008}
-.grid img,.grid .ph{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.ficha img{cursor:zoom-in}
+.grid img,.grid .ph{display:block;width:100%;aspect-ratio:1;object-fit:cover}.ficha img{cursor:zoom-in}
 figcaption,.lab{display:block;font-family:var(--mano);font-size:1.25rem;text-align:center;margin-top:4px}
-.ph{display:grid;place-items:center;background:#e3dac3;border:2px dashed #b9ac8c;font-size:.7rem;text-align:center;color:#7a6d52;padding:4px}
+.reparto{margin:10px 0;padding:8px 10px;background:#fff9;border:1px dashed var(--tinta);font-size:.9rem}
+.reparto b{font-family:var(--mano);font-size:1.25rem}
 .q{display:block;margin-top:14px;font-size:.85rem}
 .nom{display:block;width:100%;margin-top:4px;padding:6px 2px;border:0;border-bottom:2px solid var(--tinta);background:transparent;font:inherit;font-size:1rem;color:var(--tinta)}
 .mk{position:absolute;right:12px;bottom:14px;font-size:1.4rem}
 .ficha.ok .nom{border-color:var(--ok)}.ficha.ok .mk{color:var(--ok)}.ficha.ko .nom{border-color:var(--ko)}.ficha.ko .mk{color:var(--ko)}
 .nav{display:flex;gap:12px;justify-content:center;align-items:center;margin:14px 0 4px}
-#zz{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#000d;cursor:zoom-out}
-#zz[hidden]{display:none}#zz img{max-width:94%;max-height:94%}
-</style></head><body><div class="hoja"><div class="sello" id="s"></div><h1>Casting de Kirby: la película</h1><div id="m"></div><div id="r"></div>
+</style></head><body><div class="hoja"><div class="sello" id="s"></div><h1>Casting de Kirby: la película</h1><div id="pa"></div><div class="reparto" id="rep"></div><div id="r"></div>
 <div class="nav"><button class="btn" id="pv" aria-label="Ficha anterior">‹</button><span id="n"></span><button class="btn" id="nx" aria-label="Ficha siguiente">›</button></div>
 <div class="fila"><button class="btn" id="b">Comprobar casting</button></div><div id="o"></div></div>
-<div id="zz" hidden><img id="z" alt=""></div><script>const $=id=>document.getElementById(id);
-function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function sello(ok){const s=$("s");s.className="sello "+(ok?"ok":"ko");s.textContent=ok?"APROBADO":"REVISAR";void s.offsetWidth;s.classList.add("on")}
-function say(t){$("m").textContent=t}
-
-// CONFIGURA AQUÍ: una ficha por personaje.
-// actor = foto del actor. ropa = 4 imágenes de vestuario (rutas o URLs, p. ej. "img/kirby_v1.png").
-// ok = respuestas válidas en minúsculas y sin tildes. c = trozo del código final.
-const P=[
- {actor:"",ropa:["","","",""],ok:["kirby"],c:"KIRBY"},
- {actor:"",ropa:["","","",""],ok:["waddle","waddle dee"],c:"WADDLE"},
- {actor:"",ropa:["","","",""],ok:["dedede","rey dedede","king dedede"],c:"DEDEDE"},
- {actor:"",ropa:["","","",""],ok:["meta knight","metaknight","meta"],c:"META"}];
-const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
-const im=(src,l)=>src?'<img src="'+src+'" alt="'+l+'">':'<div class="ph">'+l+'</div>';
+<div id="zz" hidden><img id="z" alt=""></div><script src="paquita.js"></script><script>
+$("pa").outerHTML=PAQ;
+// CONFIGURA AQUÍ: una ficha por personaje. n = nombre (sale en la lista). a = id para los archivos. c = trozo del código final.
+// Imágenes: img/actor_<a>.jpg y img/ropa_<a>_1.jpg ... ropa_<a>_4.jpg
+const P=[{n:"Kirby",a:"kirby",c:"KIRBY"},{n:"Waddle Dee",a:"waddle",c:"WADDLE"},{n:"Rey Dedede",a:"dedede",c:"DEDEDE"},{n:"Meta Knight",a:"meta",c:"META"}];
+const NOMS=shuf(P.map(p=>p.n));
+$("rep").innerHTML="<b>Reparto:</b> "+NOMS.join(" · ");
+const im=(src,l)=>'<img src="'+src+'" alt="'+l+'" onerror="this.outerHTML=\'<div class=ph>'+l+'</div>\'">';
 P.forEach((p,i)=>{const d=document.createElement("div");d.className="ficha";d.id="f"+i;
- d.innerHTML='<div class="cab">Ficha de casting nº '+(i+1)+'</div><div class="cols"><figure class="act">'+im(p.actor,"Foto del actor")+'<figcaption>El actor</figcaption></figure><div class="ves"><div class="grid">'+p.ropa.map((s,k)=>'<figure>'+im(s,"Vestuario "+(k+1))+'</figure>').join("")+'</div><span class="lab">Vestuario</span></div></div><label class="q">¿Qué personaje es?<input class="nom" id="i'+i+'" autocomplete="off"></label><span class="mk" id="k'+i+'"></span>';
+ d.innerHTML='<div class="cab">Ficha de casting nº '+(i+1)+'</div><div class="cols"><figure class="act">'+im("img/actor_"+p.a+".jpg","Foto del actor")+'<figcaption>El actor</figcaption></figure><div class="ves"><div class="grid">'+[1,2,3,4].map(k=>'<figure>'+im("img/ropa_"+p.a+"_"+k+".jpg","Vestuario "+k)+'</figure>').join("")+'</div><span class="lab">Vestuario</span></div></div><label class="q">¿A qué personaje corresponde?<select class="nom" id="i'+i+'"><option value="">Elige del reparto…</option>'+NOMS.map(n=>'<option>'+n+'</option>').join("")+'</select></label><span class="mk" id="k'+i+'"></span>';
  $("r").appendChild(d)});
 let cur=0;
 function go(n){cur=(n+P.length)%P.length;document.querySelectorAll(".ficha").forEach((f,i)=>f.classList.toggle("on",i===cur));$("n").textContent=(cur+1)+" / "+P.length}
 $("pv").onclick=()=>go(cur-1);$("nx").onclick=()=>go(cur+1);
 document.addEventListener("click",e=>{const t=e.target;if(t.tagName==="IMG"&&t.closest(".ficha")){$("z").src=t.src;$("zz").hidden=false}else if(t.closest("#zz"))$("zz").hidden=true});
-$("b").onclick=()=>{let n=0,first=-1;P.forEach((p,i)=>{const g=p.ok.includes(norm($("i"+i).value));if(g)n++;else if(first<0)first=i;$("f"+i).classList.remove("ok","ko");$("f"+i).classList.add(g?"ok":"ko");$("k"+i).textContent=g?"✓":"✗"});
+$("b").onclick=()=>{let n=0,first=-1;P.forEach((p,i)=>{const g=$("i"+i).value===p.n;if(g)n++;else if(first<0)first=i;$("f"+i).classList.remove("ok","ko");$("f"+i).classList.add(g?"ok":"ko");$("k"+i).textContent=g?"✓":"✗"});
  const all=n===P.length;sello(all);say(all?"¡Casting completo!":n+" de "+P.length+" correctos. Revisa la ficha "+(first+1)+".");
  if(all){$("o").innerHTML='<div class="codigo">'+P.map(p=>p.c).join("-")+'</div>';$("b").hidden=true}else go(first)};
-say("Mira al actor y su vestuario. ¿Qué personaje es? Toca una foto para ampliarla.");go(0);
+say("Mira al actor y su vestuario y elige el personaje de la lista. Toca una foto para ampliarla.");go(0);
 </script></body></html>
