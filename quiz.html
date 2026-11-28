@@ -6,13 +6,12 @@
 </style></head><body><div class="hoja"><div class="sello" id="s"></div><h1>Quiz final</h1><div id="pa"></div><div id="q"></div><div class="opts" id="o"></div><div class="tira" id="t"></div><div id="c"></div></div>
 <script src="paquita.js"></script><script>
 $("pa").outerHTML=PAQ;
-// CONFIGURA AQUÍ: [pregunta, [opciones], índice correcto]. Las opciones se barajan solas.
-const Q=[["¿De qué color es Kirby?",["Rosa","Azul","Verde"],0],
-["¿Cómo se llama el jefe del primer nivel?",["Rey Dedede","Whispy Woods","Meta Knight"],1],
-["¿En qué año salió Kirby's Dream Land?",["1992","2002","1985"],0],
-["¿En qué consola salió el primer juego?",["Game Boy","Super Nintendo","Wii"],0],
-["¿Qué hace Kirby al tragar a un enemigo?",["Copia su habilidad","Se duerme","Se vuelve invisible"],0],
-["¿Quién es el villano más habitual?",["Rey Dedede","Bowser","Ganon"],0]];
+const Q=[["Paquita necesita saber qué escenas, personajes y localizaciones hay en el guion para organizar el rodaje. ¿Qué documento hace falta?",["Un plan de marketing","El desglose de guion","Una hoja de contactos"],1],
+["¿Quién se encarga de que decorados, vestuario, atrezo y localizaciones tengan un estilo visual coherente?",["El diseñador o diseñadora de producción","El director o directora de fotografía","El montador o montadora"],0],
+["¿Para qué sirve un storyboard?",["Para calcular el presupuesto","Para contratar al reparto","Para planificar plano a plano cómo se verá cada escena"],2],
+["¿Qué es un moodboard?",["Un panel de imágenes, colores y texturas que define el estilo visual","Una lista de gastos de la película","El calendario de rodaje"],0],
+["En una película, ¿qué es el atrezo?",["La música que suena en la escena","Los objetos que los actores manejan o que decoran el escenario","El permiso para rodar en la calle"],1],
+["En el plan de rodaje, ¿por qué se agrupan las escenas por localización y no por el orden del guion?",["Porque el guion lo exige","Para que los actores no memoricen el texto","Para ahorrar tiempo y dinero en desplazamientos y montajes"],2]];
 const NEED=4,CODE="KIRBY-ESTRELLA";
 let i=0,ok=0,lock=false;
 function show(){const o=$("o");o.innerHTML="";

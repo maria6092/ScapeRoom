@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@700&display=swap');
 :root{--tinta:#2b2733;--rosa:#e0457b;--ok:#2e8b57;--ko:#c0222f;--maq:'Special Elite','Courier New',monospace;--mano:'Caveat','Segoe Print','Comic Sans MS',cursive}
 *{box-sizing:border-box}html,body{margin:0}
-/* FONDO DE TODOS LOS PUZZLES: cambia img/fondo.jpg por tu imagen */
 body{padding:14px;background:#2a1f2b url(img/fondo.jpg) center/cover fixed;font-family:var(--maq);color:var(--tinta)}
 .hoja{position:relative;max-width:600px;margin:12px auto;padding:22px 18px 24px;text-align:center;transform:rotate(-.5deg);
 background:repeating-linear-gradient(0deg,#0000 0 27px,rgba(80,60,30,.07) 27px 28px),linear-gradient(160deg,#f7f2e4,#e9dfc7);box-shadow:0 16px 26px -12px #000d,0 1px 3px #0008}

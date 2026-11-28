@@ -1,5 +1,10 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>La paleta del dosier</title><style>
-.chip{width:70px;padding:6px 6px 24px;background:#fff;border:1px solid #d8d0bc;box-shadow:0 4px 8px -3px #0008;cursor:pointer;transform:rotate(var(--rot,0deg));transition:transform .15s}
+<!DOCTYPE html>
+<html lang="es">
+    <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>La paleta del dosier</title><style>
+.chip{
+    width:70px;
+    padding:6px 6px 24px;
+    background:#fff;border:1px solid #d8d0bc;box-shadow:0 4px 8px -3px #0008;cursor:pointer;transform:rotate(var(--rot,0deg));transition:transform .15s}
 .chip i{display:block;height:62px}.chip:hover,.chip.sel{transform:translateY(-6px)}
 .mood{position:relative;margin:18px auto 6px;width:min(100%,460px);padding:8px 8px 6px;background:#fff;box-shadow:0 6px 12px -4px #0009;transform:rotate(1.2deg)}
 .mood::before{content:"";position:absolute;top:-9px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8d8d,#c0222f 70%);box-shadow:0 3px 4px #0007}
@@ -9,9 +14,9 @@
 <figure class="mood" id="mood"></figure><div class="fila" id="r"></div><div class="fila"><button class="btn" id="b" hidden>Comprobar orden</button></div><div id="o"></div></div>
 <div id="zz" hidden><img id="z" alt=""></div><script src="paquita.js"></script><script>
 $("pa").outerHTML=PAQ;
-// CONFIGURA AQUÍ: moodboard, orden correcto, intrusos y código final
+
 const MOOD="img/moodboard.jpg";
-const OK=[["Rosa","#ffb7d5"],["Rojo","#e8383d"],["Azul","#6ec6ff"],["Verde","#5cc96b"],["Amarillo","#ffd93b"]];
+const OK=[["Rosa","#F291BF"],["Rojo","#BF0A3A"],["Azul","#44AFF2"],["Verde","#ABF263"],["Amarillo","#F2D857"]];
 const BAD=[["Morado","#8e44ad"],["Negro","#222222"]];
 const CODE="ROSA-ROJO-AZUL-VERDE-AMARILLO";
 $("mood").innerHTML='<img src="'+MOOD+'" alt="Moodboard de la película" onerror="this.outerHTML=\'<div class=ph>Aquí va tu moodboard</div>\'"><figcaption>Moodboard de la película</figcaption>';

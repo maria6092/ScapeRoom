@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fax de Paquita</title>
+<!-- USO: Instrucciones previas > añadir bloque de texto > Fuente HTML. Va PRIMERO, antes del chat. Solo CSS. -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@700&display=swap');
+/* Fondo detrás del fax: pega aquí la URL de Escapp de tu imagen, o déjalo en none */
+.fax{--fondo-fax:none}
+.fax{max-width:560px;margin:0 auto;padding:clamp(14px,4vw,28px);background:#4a3a44 var(--fondo-fax) center/cover}
+.hoja{position:relative;padding:18px 20px 22px;background:#f4f1ea;color:#222;font-family:'Special Elite','Courier New',monospace;
+  box-shadow:0 12px 22px -10px #000b;transform:rotate(.6deg);animation:sale 1.2s steps(14) .2s both}
+@keyframes sale{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.cab{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.7rem;border-bottom:1px solid #222;padding-bottom:5px;margin-bottom:12px}
+.fax h2{margin:0 0 10px;font-size:1.25rem;font-weight:400;letter-spacing:.06em}
+.dato{font-size:.85rem;line-height:1.5}
+.dato b{display:inline-block;min-width:4.5em;font-weight:400;opacity:.7}
+.cuerpo{margin:14px 0 0;font-size:.92rem;line-height:1.5}
+.cuerpo p{margin:0 0 .8em}
+.firma{font-family:'Caveat','Segoe Print',cursive;font-size:1.7rem;line-height:1;margin-top:6px;color:#1f3b7a;transform:rotate(-3deg);display:inline-block}
+.pie{margin-top:14px;padding-top:6px;border-top:1px dashed #222;font-size:.65rem;opacity:.7}
+@media (prefers-reduced-motion:reduce){.hoja{animation:none}}
+</style>
+</head>
+<body style="margin:0;padding:16px;background:#120d13">
+<section class="fax"><div class="hoja">
+  <div class="cab"><span>PAQUITA SALAS MANAGEMENT</span><span>FAX · PÁG. 1/1</span></div>
+  <h2>URGENTE</h2>
+  <div class="dato"><b>De:</b> Paquita Salas<br><b>Para:</b> Equipo de choque<br><b>Asunto:</b> Dosier de Kirby, desaparecido</div>
+  <div class="cuerpo">
+    <p>Chicas: se me ha perdido el dosier de la película de mi cliente Kirby y mañana hay rodaje.</p>
+    <p>Dicen que lo han visto por el set, pero ya sabéis cómo son estos sitios. Necesito el moodboard, el casting, el storyboard y el contrato. Todo, en una hora.</p>
+    <p>Magüi os pasa por WhatsApp lo poco que tengo. Que no se entere el director. Os quiero.</p>
+    <span class="firma">Paquita</span>
+  </div>
+  <div class="pie">TRANSMISIÓN OK · 1 HORA PARA ENTREGAR</div>
+</div></section>
+</body>
+</html>
